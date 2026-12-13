@@ -45,7 +45,9 @@ jobs:
           PY
 
       - name: Build the SPA snapshot
-        run: npm run build -- --base=/alfie-insurance-intelligence/
+        run: |
+          rm -rf .output snapshot publish
+          npm run build -- --base=/alfie-insurance-intelligence/
 
       - name: Stage the snapshot
         run: |
@@ -56,6 +58,31 @@ jobs:
           cp snapshot/_shell.html snapshot/404.html
           touch snapshot/.nojekyll
           rm -f snapshot/_headers
+          # The prerendered shell can reference chunk hashes from an
+          # earlier manifest than the client assets beside it. Remap
+          # every missing reference to the actual file with the same
+          # chunk name before publishing.
+          for ref in $(grep -aoE 'assets/[A-Za-z0-9_.-]+\.(js|css)' snapshot/index.html | sort -u); do
+            if [ ! -f "snapshot/$ref" ]; then
+              base=$(basename "$ref")
+              prefix=$(echo "$base" | sed -E 's/-[A-Za-z0-9_-]+\.(js|css)$//')
+              ext=$(echo "$base" | sed -E 's/.*\.(js|css)$/\1/')
+              actual=$(ls snapshot/assets/${prefix}-*.${ext} 2>/dev/null | head -1)
+              if [ -n "$actual" ]; then
+                echo "Remap $ref -> assets/$(basename "$actual")"
+                sed -i "s|${ref}|assets/$(basename "$actual")|g" snapshot/index.html snapshot/404.html snapshot/_shell.html
+              fi
+            fi
+          done
+          # Guard: every asset the shell references must exist in the
+          # snapshot. A stale shell once published pointing at a deleted
+          # entry chunk; fail the deploy instead of shipping that.
+          missing=0
+          for ref in $(grep -aoE 'assets/[A-Za-z0-9_.-]+\.(js|css)' snapshot/index.html | sort -u); do
+            if [ ! -f "snapshot/$ref" ]; then echo "MISSING: $ref"; missing=1; fi
+          done
+          if [ "$missing" = "1" ]; then echo "Snapshot is not self-consistent, refusing to publish."; exit 1; fi
+          echo "Snapshot self-consistency check passed."
 
       - name: Publish to the gh-pages branch
         env:
@@ -64,7 +91,13 @@ jobs:
           SHA: ${{ github.sha }}
         run: |
           git clone --quiet --branch gh-pages --depth 1 "https://x-access-token:${TOKEN}@github.com/${REPO}.git" publish
-          rsync -a --delete --exclude .git snapshot/ publish/
+          # Never delete hashed assets: browsers and the Pages CDN can
+          # hold a cached index.html that still references the previous
+          # build's chunks. Deleting them left the site blank until
+          # caches caught up. Old assets accumulate harmlessly.
+          rsync -a --exclude .git --exclude assets snapshot/ publish/
+          mkdir -p publish/assets
+          rsync -a snapshot/assets/ publish/assets/
           cd publish
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
