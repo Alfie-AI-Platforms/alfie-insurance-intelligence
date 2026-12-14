@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-Cx0BB4qO-289e7116.js";import{t}from"./agent-builder-DDIk12Vj-289e7116.js";var n=e(),r=()=>(0,n.jsx)(t,{editing:!0});export{r as component};
