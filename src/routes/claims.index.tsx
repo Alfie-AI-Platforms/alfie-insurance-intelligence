@@ -69,19 +69,7 @@ function ClaimsPage() {
 
     <div className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-3 lg:grid-cols-5">{metrics.map(([label, value, trend, up]) => <div key={label} className="bg-card p-4"><p className="text-[13px] font-medium text-muted-foreground">{label}</p><p className="mt-1.5 text-2xl font-semibold">{value}</p><p className="mt-1 flex items-center gap-0.5 text-[12px] text-muted-foreground">{up ? <ArrowUpRight className="size-3" /> : <ArrowDownRight className="size-3" />}{trend}</p></div>)}</div>
 
-    <section className="mt-6 rounded-2xl border border-border bg-panel p-4">
-      <div className="mb-3 flex items-center gap-2"><AlfieMark /><h2 className="text-sm font-semibold">Ask Alfie about your claims</h2></div>
-      <AlfieComposer value={prompt} onChange={setPrompt} onSend={ask} placeholder="Ask Alfie about your claims…" />
-      <div className="mt-3 flex flex-wrap gap-2">{examples.map((ex) => <Button key={ex} variant="secondary" size="sm" className="h-auto whitespace-normal py-1.5 text-left font-normal" onClick={() => ask(ex)}><Sparkle className="size-3 shrink-0 text-primary" />{ex}</Button>)}</div>
-      {thinking ? <p className="mt-4 animate-pulse text-xs text-muted-foreground">Alfie is reviewing the claims portfolio…</p> : null}
-      {answers.map((a, i) => <div key={i} className="mt-4 rounded-xl border border-border bg-card p-4">
-        <div className="flex items-start justify-between gap-3"><p className="text-xs text-muted-foreground"><span className="font-semibold text-foreground">You:</span> {a.prompt}</p><button aria-label="Dismiss" onClick={() => setAnswers((x) => x.filter((_, j) => j !== i))} className="text-muted-foreground hover:text-foreground"><X className="size-3.5" /></button></div>
-        {a.files.length ? <div className="mt-2 flex flex-wrap gap-2">{a.files.map((f) => <AttachmentChip key={f.id} file={f} />)}</div> : null}
-        <p className="mt-3 text-sm">{a.intro}</p>
-        <div className="mt-3 divide-y divide-border rounded-lg border border-border">{a.rows.map((c) => <Link key={c.id} to="/claims/$claimId" params={{ claimId: c.id }} className="flex items-center gap-3 px-3 py-2 text-xs hover:bg-secondary"><span className="font-semibold">{c.id}</span><span className="text-muted-foreground">{c.claimant} · {c.type}</span><span className="ml-auto hidden sm:inline">{money(c.estimatedLoss)}</span><PriorityBadge priority={c.priority} /></Link>)}</div>
-        <p className="mt-3 text-xs leading-5 text-muted-foreground">{a.note}</p>
-      </div>)}
-    </section>
+    
 
     <section className="mt-8">
       <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-sm font-semibold">Claims work queue</h2><span className="text-xs text-muted-foreground">{filtered.length} claims</span></div>
@@ -108,5 +96,22 @@ function ClaimsPage() {
       <div className="grid gap-3">{([["Claimant name", "claimant"], ["Policy number", "policy"], ["Estimated loss ($)", "loss"]] as const).map(([label, key]) => <label key={key} className="text-xs font-medium">{label}<input value={form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.value })} className="mt-1 h-9 w-full rounded-lg border border-border bg-background px-3 text-sm outline-none focus:border-ring" /></label>)}
         <label className="text-xs font-medium">Loss type<select value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })} className="select-chevron mt-1 h-9 w-full rounded-lg border border-border bg-background pl-2.5 text-sm">{["Auto Collision", "Water Damage", "Commercial Property", "Theft", "Fire", "General Liability"].map((x) => <option key={x}>{x}</option>)}</select></label></div>
       <DialogFooter><Button variant="secondary" onClick={() => setNewOpen(false)}>Cancel</Button><Button onClick={createClaim}>Create claim</Button></DialogFooter></DialogContent></Dialog>
+
+    <section className="mt-8 rounded-2xl border border-border bg-panel p-4">
+      <div className="mb-3 flex items-center gap-2"><AlfieMark /><h2 className="text-sm font-semibold">Ask Alfie about your claims</h2></div>
+      {thinking ? <p className="mt-4 animate-pulse text-xs text-muted-foreground">Alfie is reviewing the claims portfolio…</p> : null}
+      {answers.map((a, i) => <div key={i} className="mt-4 rounded-xl border border-border bg-card p-4">
+        <div className="flex items-start justify-between gap-3"><p className="text-xs text-muted-foreground"><span className="font-semibold text-foreground">You:</span> {a.prompt}</p><button aria-label="Dismiss" onClick={() => setAnswers((x) => x.filter((_, j) => j !== i))} className="text-muted-foreground hover:text-foreground"><X className="size-3.5" /></button></div>
+        {a.files.length ? <div className="mt-2 flex flex-wrap gap-2">{a.files.map((f) => <AttachmentChip key={f.id} file={f} />)}</div> : null}
+        <p className="mt-3 text-sm">{a.intro}</p>
+        <div className="mt-3 divide-y divide-border rounded-lg border border-border">{a.rows.map((c) => <Link key={c.id} to="/claims/$claimId" params={{ claimId: c.id }} className="flex items-center gap-3 px-3 py-2 text-xs hover:bg-secondary"><span className="font-semibold">{c.id}</span><span className="text-muted-foreground">{c.claimant} · {c.type}</span><span className="ml-auto hidden sm:inline">{money(c.estimatedLoss)}</span><PriorityBadge priority={c.priority} /></Link>)}</div>
+        <p className="mt-3 text-xs leading-5 text-muted-foreground">{a.note}</p>
+      </div>)}
+    
+      <div className="sticky bottom-0 z-10 -mx-4 -mb-4 mt-4 border-t border-border bg-panel px-4 pb-4 pt-3">
+      <div className="scrollbar-none mb-2.5 flex gap-2 overflow-x-auto pb-0.5">{examples.map((ex) => <Button key={ex} variant="secondary" size="sm" className="h-auto shrink-0 whitespace-nowrap py-1.5 font-normal" onClick={() => ask(ex)}><Sparkle className="size-3 shrink-0 text-primary" />{ex}</Button>)}</div>
+      <AlfieComposer value={prompt} onChange={setPrompt} onSend={ask} placeholder="Ask Alfie about your claims…" />
+      </div>
+    </section>
   </div></AppShell>;
 }

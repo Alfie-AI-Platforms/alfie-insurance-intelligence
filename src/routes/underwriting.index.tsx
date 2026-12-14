@@ -70,19 +70,7 @@ function UnderwritingPage() {
 
     <div className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-3 lg:grid-cols-5">{metrics.map(([label, value, trend, up]) => <div key={label} className="bg-card p-4"><p className="text-[13px] font-medium text-muted-foreground">{label}</p><p className="mt-1.5 text-2xl font-semibold">{value}</p><p className="mt-1 flex items-center gap-0.5 text-[12px] text-muted-foreground">{up ? <ArrowUpRight className="size-3" /> : <ArrowDownRight className="size-3" />}{trend}</p></div>)}</div>
 
-    <section className="mt-6 rounded-2xl border border-border bg-panel p-4">
-      <div className="mb-3 flex items-center gap-2"><AlfieMark /><h2 className="text-sm font-semibold">Ask Alfie about underwriting</h2></div>
-      <AlfieComposer value={prompt} onChange={setPrompt} onSend={ask} placeholder="Ask Alfie about underwriting…" />
-      <div className="mt-3 flex flex-wrap gap-2">{examples.map((ex) => <Button key={ex} variant="secondary" size="sm" className="h-auto whitespace-normal py-1.5 text-left font-normal" onClick={() => ask(ex)}><Sparkle className="size-3 shrink-0 text-primary" />{ex}</Button>)}</div>
-      {thinking ? <p className="mt-4 animate-pulse text-xs text-muted-foreground">Alfie is reviewing the submission pipeline…</p> : null}
-      {answers.map((a, i) => <div key={i} className="mt-4 rounded-xl border border-border bg-card p-4">
-        <div className="flex items-start justify-between gap-3"><p className="text-xs text-muted-foreground"><span className="font-semibold text-foreground">You:</span> {a.prompt}</p><button aria-label="Dismiss" onClick={() => setAnswers((x) => x.filter((_, j) => j !== i))} className="text-muted-foreground hover:text-foreground"><X className="size-3.5" /></button></div>
-        {a.files.length ? <div className="mt-2 flex flex-wrap gap-2">{a.files.map((f) => <AttachmentChip key={f.id} file={f} />)}</div> : null}
-        <p className="mt-3 text-sm">{a.intro}</p>
-        <div className="mt-3 divide-y divide-border rounded-lg border border-border">{a.rows.map((s) => <Link key={s.id} to="/underwriting/$submissionId" params={{ submissionId: s.id }} className="flex items-center gap-3 px-3 py-2 text-xs hover:bg-secondary"><span className="font-semibold">{s.id}</span><span className="text-muted-foreground">{s.insured} · {s.line}</span><span className="ml-auto hidden sm:inline">{s.premium ? compactUsd(s.premium) : "—"}</span><UwPriorityBadge priority={s.priority} /></Link>)}</div>
-        <p className="mt-3 text-xs leading-5 text-muted-foreground">{a.note}</p>
-      </div>)}
-    </section>
+    
 
     <section className="mt-8">
       <div className="flex items-center justify-between"><h2 className="text-sm font-semibold">Submission work queue</h2><span className="text-xs text-muted-foreground">{filtered.length} submissions</span></div>
@@ -114,5 +102,22 @@ function UnderwritingPage() {
         <label className="text-xs font-medium">Broker<select value={form.broker} onChange={(e) => setForm({ ...form, broker: e.target.value })} className="select-chevron mt-1 h-9 w-full rounded-lg border border-border bg-background pl-2.5 text-sm">{uniq("broker").map((x) => <option key={x}>{x}</option>)}</select></label>
       </div>
       <DialogFooter><Button variant="secondary" onClick={() => setNewOpen(false)}>Cancel</Button><Button onClick={create}>Create submission</Button></DialogFooter></DialogContent></Dialog>
+
+    <section className="mt-8 rounded-2xl border border-border bg-panel p-4">
+      <div className="mb-3 flex items-center gap-2"><AlfieMark /><h2 className="text-sm font-semibold">Ask Alfie about underwriting</h2></div>
+      {thinking ? <p className="mt-4 animate-pulse text-xs text-muted-foreground">Alfie is reviewing the submission pipeline…</p> : null}
+      {answers.map((a, i) => <div key={i} className="mt-4 rounded-xl border border-border bg-card p-4">
+        <div className="flex items-start justify-between gap-3"><p className="text-xs text-muted-foreground"><span className="font-semibold text-foreground">You:</span> {a.prompt}</p><button aria-label="Dismiss" onClick={() => setAnswers((x) => x.filter((_, j) => j !== i))} className="text-muted-foreground hover:text-foreground"><X className="size-3.5" /></button></div>
+        {a.files.length ? <div className="mt-2 flex flex-wrap gap-2">{a.files.map((f) => <AttachmentChip key={f.id} file={f} />)}</div> : null}
+        <p className="mt-3 text-sm">{a.intro}</p>
+        <div className="mt-3 divide-y divide-border rounded-lg border border-border">{a.rows.map((s) => <Link key={s.id} to="/underwriting/$submissionId" params={{ submissionId: s.id }} className="flex items-center gap-3 px-3 py-2 text-xs hover:bg-secondary"><span className="font-semibold">{s.id}</span><span className="text-muted-foreground">{s.insured} · {s.line}</span><span className="ml-auto hidden sm:inline">{s.premium ? compactUsd(s.premium) : "—"}</span><UwPriorityBadge priority={s.priority} /></Link>)}</div>
+        <p className="mt-3 text-xs leading-5 text-muted-foreground">{a.note}</p>
+      </div>)}
+    
+      <div className="sticky bottom-0 z-10 -mx-4 -mb-4 mt-4 border-t border-border bg-panel px-4 pb-4 pt-3">
+      <div className="scrollbar-none mb-2.5 flex gap-2 overflow-x-auto pb-0.5">{examples.map((ex) => <Button key={ex} variant="secondary" size="sm" className="h-auto shrink-0 whitespace-nowrap py-1.5 font-normal" onClick={() => ask(ex)}><Sparkle className="size-3 shrink-0 text-primary" />{ex}</Button>)}</div>
+      <AlfieComposer value={prompt} onChange={setPrompt} onSend={ask} placeholder="Ask Alfie about underwriting…" />
+      </div>
+    </section>
   </div></AppShell>;
 }

@@ -31,11 +31,7 @@ function PricingOverview() {
   return <AppShell><div className="mx-auto max-w-6xl px-5 pb-12 pt-8 lg:px-10">
     <PricingHeader title="Pricing & Actuarial" subtitle="Understand portfolio performance, evaluate pricing adequacy, and model better insurance decisions with Alfie." actions={<><Button variant="outline" onClick={() => navigate({ to: "/pricing/analysis" })}><Plus className="size-4" />New Analysis</Button><Button variant="outline" onClick={() => navigate({ to: "/pricing/scenarios" })}><FlaskConical className="size-4" />Create Scenario</Button><Button onClick={() => navigate({ to: "/pricing/reports" })}><FileBarChart className="size-4" />Generate Report</Button></>} />
 
-    <section className="mt-6 rounded-2xl border border-border bg-panel p-4">
-      <div className="mb-3 flex items-center gap-2"><AlfieMark /><h2 className="text-sm font-semibold">Ask Alfie about your pricing and portfolio.</h2></div>
-      <AlfieComposer value={prompt} onChange={setPrompt} onSend={open} placeholder="Ask Alfie to analyze pricing performance, investigate trends, or model a scenario..." />
-      <div className="mt-3 flex flex-wrap gap-2">{prompts.map((p) => <Button key={p} variant="secondary" size="sm" className="h-auto whitespace-normal py-1.5 text-left font-normal" onClick={() => open(p)}><Sparkle className="size-3 shrink-0 text-primary" />{p}</Button>)}</div>
-    </section>
+    
 
     <div className="mt-6 flex items-center justify-between"><h2 className="text-sm font-semibold">Portfolio performance</h2><SampleDataNote /></div>
     <div className="mt-3 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-3 lg:grid-cols-5">{kpis.map((k) => <button key={k.key} onClick={() => open(k.prompt)} className="group bg-card p-4 text-left transition-colors hover:bg-secondary/60" title="Open analysis with Alfie">
@@ -59,5 +55,14 @@ function PricingOverview() {
         <div className="mt-3 h-56"><ResponsiveContainer><BarChart data={lines.map((l) => ({ name: l.line.replace("Workers' Compensation", "Workers' Comp").replace("Professional Liability", "Prof. Liability"), value: fsView === "frequency" ? l.freqChange : l.sevChange }))} layout="vertical" margin={{ left: 10 }}><XAxis type="number" {...axis} unit="%" /><YAxis type="category" dataKey="name" {...axis} width={110} /><Tooltip {...tip} formatter={(v) => [`${v}%`, fsView === "frequency" ? "Frequency change" : "Severity change"]} /><ReferenceLine x={0} stroke="var(--border)" /><Bar dataKey="value" fill={fsView === "frequency" ? "var(--primary)" : "var(--warning)"} radius={4} barSize={12} /></BarChart></ResponsiveContainer></div>
         <p className="mt-1 text-[13px] text-muted-foreground">Severity is rising faster than frequency in most lines. Deterioration is cost-driven.</p></section>
     </div>
+
+    <section className="mt-8 rounded-2xl border border-border bg-panel p-4">
+      <div className="mb-3 flex items-center gap-2"><AlfieMark /><h2 className="text-sm font-semibold">Ask Alfie about your pricing and portfolio.</h2></div>
+    
+      <div className="sticky bottom-0 z-10 -mx-4 -mb-4 mt-4 border-t border-border bg-panel px-4 pb-4 pt-3">
+      <div className="scrollbar-none mb-2.5 flex gap-2 overflow-x-auto pb-0.5">{prompts.map((p) => <Button key={p} variant="secondary" size="sm" className="h-auto shrink-0 whitespace-nowrap py-1.5 font-normal" onClick={() => open(p)}><Sparkle className="size-3 shrink-0 text-primary" />{p}</Button>)}</div>
+      <AlfieComposer value={prompt} onChange={setPrompt} onSend={open} placeholder="Ask Alfie to analyze pricing performance, investigate trends, or model a scenario..." />
+      </div>
+    </section>
   </div></AppShell>;
 }
