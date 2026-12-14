@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type DragEvent } from "react";
-import { FileSpreadsheet, FileText, ImagePlus, Paperclip, Send, X } from "lucide-react";
+import { FileSpreadsheet, FileText, ImagePlus, ArrowUp, Paperclip, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export type Attachment = { id: string; name: string; size: number; type: string; isImage: boolean; url?: string | undefined };
@@ -56,17 +56,17 @@ export function AlfieComposer({ placeholder, onSend, value, onChange, pending }:
   };
   const onDrop = (e: DragEvent) => { e.preventDefault(); setDragging(false); add(e.dataTransfer.files); };
 
-  return <div onDragOver={(e) => { e.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={onDrop} className={`relative ${all.length ? "rounded-3xl" : "rounded-full"} border bg-card py-1.5 pl-2 pr-1.5 shadow-workspace transition-colors focus-within:border-ring focus-within:ring-2 focus-within:ring-brand-cyan/25 ${dragging ? "border-primary bg-secondary" : "border-border"}`}>
+  return <div onDragOver={(e) => { e.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={onDrop} className={`relative overflow-hidden rounded-[26px] border bg-card py-2 pl-4 pr-2 shadow-workspace transition-colors focus-within:border-foreground/30 ${dragging ? "border-foreground/40 bg-secondary" : "border-border"}`}>
     {dragging ? <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-2xl text-sm font-medium text-primary">Drop files to use in this conversation</div> : null}
     {all.length ? <div className="flex flex-wrap gap-2 px-2 pb-2 pt-2">{all.map((f) => <AttachmentChip key={f.id} file={f} onRemove={files.some((x) => x.id === f.id) ? () => setFiles((c) => c.filter((x) => x.id !== f.id)) : undefined} />)}</div> : null}
     {all.length ? <p className="px-3 text-[12px] text-muted-foreground">{all.length} attachment{all.length > 1 ? "s" : ""} for this conversation only, not added to any permanent record.</p> : null}
-    <div className="flex items-center gap-1">
-    <textarea ref={textRef} value={value} onChange={(e) => onChange(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); submit(); } }} rows={1} placeholder={placeholder} className="min-w-0 flex-1 resize-none bg-transparent px-2 py-1.5 text-sm leading-6 outline-none placeholder:text-muted-foreground" />
+    <div className="flex items-end gap-1">
+    <textarea ref={textRef} value={value} onChange={(e) => onChange(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); submit(); } }} rows={1} placeholder={placeholder} className="min-w-0 flex-1 resize-none bg-transparent py-1.5 pr-2 text-sm leading-6 outline-none placeholder:text-muted-foreground" />
       <input ref={fileRef} type="file" multiple accept={ACCEPT} className="hidden" onChange={(e) => { add(e.target.files); e.target.value = ""; }} />
       <input ref={imageRef} type="file" multiple accept={IMAGE_ACCEPT} className="hidden" onChange={(e) => { add(e.target.files); e.target.value = ""; }} />
-      <Button type="button" variant="ghost" size="icon" className="size-8" onClick={() => fileRef.current?.click()} aria-label="Add attachment" title="Add attachment (PDF, DOCX, XLSX, CSV, TXT)"><Paperclip className="size-4" /></Button>
-      <Button type="button" variant="ghost" size="icon" className="size-8" onClick={() => imageRef.current?.click()} aria-label="Upload image" title="Upload image (JPG, PNG)"><ImagePlus className="size-4" /></Button>
-      <Button type="button" variant="ghost" size="icon" onClick={submit} disabled={!value.trim() && all.length === 0} className="alfie-gradient ml-auto size-8 rounded-full text-white hover:text-white hover:opacity-90" aria-label="Send"><Send className="size-3.5" /></Button>
+      <Button type="button" variant="ghost" size="icon" className="size-8 shrink-0 rounded-full" onClick={() => fileRef.current?.click()} aria-label="Add attachment" title="Add attachment (PDF, DOCX, XLSX, CSV, TXT)"><Paperclip className="size-4" /></Button>
+      <Button type="button" variant="ghost" size="icon" className="size-8 shrink-0 rounded-full" onClick={() => imageRef.current?.click()} aria-label="Upload image" title="Upload image (JPG, PNG)"><ImagePlus className="size-4" /></Button>
+      <Button type="button" variant="ghost" size="icon" onClick={submit} disabled={!value.trim() && all.length === 0} className="ml-1 size-8 shrink-0 rounded-full bg-primary text-primary-foreground hover:bg-primary/85 hover:text-primary-foreground disabled:opacity-30" aria-label="Send"><ArrowUp className="size-4" strokeWidth={2.2} /></Button>
     </div>
   </div>;
 }
