@@ -1,0 +1,1 @@
+import{f as e,n as t,p as n,r,t as i}from"./generateCategoricalChart-B5_lqer6-0d7f9303.js";var a=i({chartName:`BarChart`,GraphicalChild:n,defaultTooltipEventType:`axis`,validateTooltipEventTypes:[`axis`,`item`],axisComponents:[{axisType:`xAxis`,AxisComp:r},{axisType:`yAxis`,AxisComp:t}],formatAxisMap:e});export{a as t};
