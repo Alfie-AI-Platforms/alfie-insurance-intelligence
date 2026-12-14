@@ -11,6 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import "@fontsource-variable/geist";
+import "@fontsource-variable/inter";
 import appCss from "../styles.css?url";
 import { reportError } from "../lib/error-reporting";
 

@@ -174,4 +174,12 @@ export default defineConfig(({ command }) => ({
     ignoreOutdatedRequests: true,
   },
   server: { host: "::", port: 8080 },
+  build: {
+    rollupOptions: {
+      output: {
+        chunkFileNames: `assets/[name]-[hash]-${(process.env['BUILD_STAMP'] ?? "dev").slice(0, 8)}.js`,
+        entryFileNames: `assets/[name]-[hash]-${(process.env['BUILD_STAMP'] ?? "dev").slice(0, 8)}.js`,
+      },
+    },
+  },
 }));

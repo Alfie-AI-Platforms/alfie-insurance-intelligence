@@ -267,3 +267,15 @@
   scrollbar-width: thin;
   scrollbar-color: var(--border) transparent;
 }
+
+/* Workspace typography: same treatment as Alfie Enterprise
+   Finance. Neue Haas Grotesk Text Pro is commercially licensed,
+   so Inter, the closest open grotesque, with tabular figures. */
+.workspace-type {
+  font-family: "Neue Haas Grotesk Text Pro", "Inter Variable", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+.workspace-type h1, .workspace-type h2, .workspace-type h3 {
+  font-family: inherit;
+}

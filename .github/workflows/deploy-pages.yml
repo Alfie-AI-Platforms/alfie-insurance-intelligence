@@ -47,7 +47,7 @@ jobs:
       - name: Build the SPA snapshot
         run: |
           rm -rf .output snapshot publish
-          npm run build -- --base=/alfie-insurance-intelligence/
+          BUILD_STAMP=${GITHUB_SHA} npm run build -- --base=/alfie-insurance-intelligence/
 
       - name: Stage the snapshot
         run: |
@@ -81,6 +81,9 @@ jobs:
           for ref in $(grep -aoE 'assets/[A-Za-z0-9_.-]+\.(js|css)' snapshot/index.html | sort -u); do
             if [ ! -f "snapshot/$ref" ]; then echo "MISSING: $ref"; missing=1; fi
           done
+          for imp in $(grep -ahoE '\./[A-Za-z0-9_.-]+\.js' snapshot/assets/*.js | sed 's|^\./||' | sort -u); do
+            if [ ! -f "snapshot/assets/$imp" ]; then echo "MISSING IMPORT: $imp"; missing=1; fi
+          done
           if [ "$missing" = "1" ]; then echo "Snapshot is not self-consistent, refusing to publish."; exit 1; fi
           echo "Snapshot self-consistency check passed."
 
@@ -95,12 +98,24 @@ jobs:
           # hold a cached index.html that still references the previous
           # build's chunks. Deleting them left the site blank until
           # caches caught up. Old assets accumulate harmlessly.
-          rsync -a --exclude .git --exclude assets snapshot/ publish/
-          mkdir -p publish/assets
-          rsync -a snapshot/assets/ publish/assets/
           cd publish
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          cd ..
+          mkdir -p publish/assets
+          rsync -a --checksum snapshot/assets/ publish/assets/
+          cd publish && git add assets && cd ..
+          if git -C publish diff --cached --quiet; then
+            echo "Assets unchanged."
+          else
+            git -C publish commit --quiet -m "Assets for ${SHA}"
+            git -C publish push --quiet origin gh-pages
+            echo "Assets published, waiting for CDN."
+            sleep 45
+          fi
+          rsync -a --checksum --exclude .git --exclude assets snapshot/ publish/
+          cp snapshot/index.html snapshot/404.html snapshot/_shell.html publish/
+          cd publish
           git add -A
           if git diff --cached --quiet; then
             echo "Snapshot unchanged, nothing to publish."

@@ -13,11 +13,8 @@ const tabs = [
 ] as const;
 
 export function PricingNav() {
-  const path = useRouterState({ select: (s) => s.location.pathname });
-  return <nav aria-label="Pricing & Actuarial sections" className="scrollbar-none -mx-1 flex gap-1 overflow-x-auto border-b border-border px-1">
-    {tabs.map(([label, to]) => { const active = to === "/pricing" ? path === "/pricing" || path === "/pricing/" : path.startsWith(to);
-      return <Link key={to} to={to} className={`whitespace-nowrap border-b-2 px-3 pb-2.5 pt-1 text-sm transition-colors ${active ? "border-primary font-medium text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}>{label}</Link>; })}
-  </nav>;
+  // The workspace shell carries sub-page tabs across the top.
+  return null;
 }
 
 export function SampleDataNote({ children }: { children?: ReactNode }) {
