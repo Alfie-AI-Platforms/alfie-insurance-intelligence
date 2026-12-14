@@ -1,0 +1,1 @@
+import{mt as e}from"./app-shell-Bluy1i7e-fdc0c4e9.js";var t=e(`x`,[[`path`,{d:`M18 6 6 18`,key:`1bl5f8`}],[`path`,{d:`m6 6 12 12`,key:`d8bk6v`}]]);export{t};
