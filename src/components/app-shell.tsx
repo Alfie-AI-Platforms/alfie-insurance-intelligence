@@ -170,7 +170,7 @@ function WorkspaceShell({ children, rightPanel }: { children: ReactNode; rightPa
           <Link to="/settings" title="Settings" className="flex size-8 items-center justify-center rounded-lg text-white opacity-70 transition-colors hover:bg-white/10 hover:opacity-100">
             <Settings className="size-[18px]" strokeWidth={1.8} />
           </Link>
-          <div className="flex size-7 items-center justify-center rounded-full bg-avatar text-[10px] font-semibold text-avatar-foreground">JD</div>
+          <div className="flex size-7 items-center justify-center rounded-full bg-avatar text-[12px] font-semibold text-avatar-foreground">JD</div>
         </div>
       </aside>
 

@@ -424,7 +424,7 @@ function ScenariosPage() {
                       <td className="py-2.5 pr-3">{s.status}</td>
                       <td className="py-2.5">
                         <span className="flex gap-1">
-                          <Button size="sm" variant="ghost" onClick={() => duplicate(s)}>
+                          <Button size="sm" variant="ghost" aria-label="Duplicate scenario" onClick={() => duplicate(s)}>
                             <Copy className="size-3.5" />
                           </Button>
                           <Button size="sm" variant="outline" asChild>

@@ -243,11 +243,12 @@ function PricingReportsPage() {
                             Advance
                           </Button>
                           <Button
-                            size="sm"
-                            variant="ghost"
-                            onClick={() =>
-                              setNote(
-                                `${r.name} exported. Exports keep the period, parameters, sources and definitions, follow the report's access rules, and are written to the audit history.`,
+                          size="sm"
+                          variant="ghost"
+                          aria-label="Export report"
+                          onClick={() =>
+                            setNote(
+                              `${r.name} exported. Exports keep the period, parameters, sources and definitions, follow the report's access rules, and are written to the audit history.`,
                               )
                             }
                           >

@@ -192,7 +192,7 @@ function SubmissionWorkspace() {
         {thinking ? <div className="flex items-center gap-3 text-xs text-muted-foreground"><AlfieMark /><span className="animate-pulse">Reviewing submission package and appetite guides…</span></div> : null}
         <div ref={endRef} />
     </div>
-    <div className="border-t border-border p-4"><AlfieComposer value={input} onChange={setInput} onSend={send} pending={pending} placeholder="Ask Alfie about this submission…" /><p className="mt-2 text-[12px] leading-4 text-muted-foreground">Alfie reads, extracts, and prepares. Acceptance, pricing, and binding decisions remain with authorized underwriters.</p></div>
+    <div className="border-t border-border p-4"><AlfieComposer value={input} onChange={setInput} onSend={send} pending={pending} placeholder="Ask Alfie…" /><p className="mt-2 text-[12px] leading-4 text-muted-foreground">Alfie reads, extracts, and prepares. Acceptance, pricing, and binding decisions remain with authorized underwriters.</p></div>
   </aside>;
 
   return <AppShell rightPanel={panel}><div className="flex h-full flex-col">
@@ -243,7 +243,7 @@ function SubmissionWorkspace() {
       </section>
       <Section title="Submission details">
         <dl className="grid grid-cols-2 gap-x-3 gap-y-3 text-xs md:grid-cols-4">
-          {([["Submission", sub.id], ["Insured", sub.insured], ["Broker", sub.broker], ["Line of Business", sub.line], ["Effective Date", sub.effective], ["Requested Limit", compactUsd(sub.limit)], ["Estimated Premium", sub.premium ? usd(sub.premium) : "—"]] as const).map(([k, v]) => <div key={k}><dt className="text-[12px] text-muted-foreground">{k}</dt><dd className="mt-0.5 font-medium">{v}</dd></div>)}
+          {([["Submission", sub.id], ["Insured", sub.insured], ["Broker", sub.broker], ["Line of Business", sub.line], ["Effective Date", sub.effective], ["Requested Limit", compactUsd(sub.limit)], ["Estimated Premium", sub.premium ? usd(sub.premium) : "Not set"]] as const).map(([k, v]) => <div key={k}><dt className="text-[12px] text-muted-foreground">{k}</dt><dd className="mt-0.5 font-medium">{v}</dd></div>)}
           <div><dt className="text-[12px] text-muted-foreground">Status</dt><dd className="mt-1"><SubmissionStatusBadge status={sub.status} /></dd></div>
           <div><dt className="text-[12px] text-muted-foreground">Priority</dt><dd className="mt-1"><UwPriorityBadge priority={sub.priority} /></dd></div>
         </dl>

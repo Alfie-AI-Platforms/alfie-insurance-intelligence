@@ -253,19 +253,19 @@ function ReportsPage() {
                   <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
                   <XAxis
                     dataKey="month"
-                    tick={{ fontSize: 11 }}
+                    tick={{ fontSize: 12 }}
                     stroke="var(--color-muted-foreground)"
                   />
                   <YAxis
                     yAxisId="left"
-                    tick={{ fontSize: 11 }}
+                    tick={{ fontSize: 12 }}
                     stroke="var(--color-muted-foreground)"
                   />
                   <YAxis
                     yAxisId="right"
                     orientation="right"
                     domain={[50, 75]}
-                    tick={{ fontSize: 11 }}
+                    tick={{ fontSize: 12 }}
                     stroke="var(--color-muted-foreground)"
                   />
                   <Tooltip />
@@ -468,12 +468,13 @@ function ReportsPage() {
                         >
                           View
                         </Button>
-                        <Button size="sm" variant="ghost" onClick={() => duplicate(r)}>
+                        <Button size="sm" variant="ghost" aria-label="Duplicate report" onClick={() => duplicate(r)}>
                           <Copy className="size-3.5" />
                         </Button>
                         <Button
                           size="sm"
                           variant="ghost"
+                          aria-label="Export report"
                           onClick={() =>
                             setShareNote(
                               `${r.name} exported. Exports keep the reporting period, sources and definitions, and the export is written to the report audit history.`,

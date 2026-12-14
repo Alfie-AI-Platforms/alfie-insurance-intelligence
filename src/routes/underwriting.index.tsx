@@ -110,7 +110,7 @@ function UnderwritingPage() {
         <div className="flex items-start justify-between gap-3"><p className="text-xs text-muted-foreground"><span className="font-semibold text-foreground">You:</span> {a.prompt}</p><button aria-label="Dismiss" onClick={() => setAnswers((x) => x.filter((_, j) => j !== i))} className="text-muted-foreground hover:text-foreground"><X className="size-3.5" /></button></div>
         {a.files.length ? <div className="mt-2 flex flex-wrap gap-2">{a.files.map((f) => <AttachmentChip key={f.id} file={f} />)}</div> : null}
         <p className="mt-3 text-sm">{a.intro}</p>
-        <div className="mt-3 divide-y divide-border rounded-lg border border-border">{a.rows.map((s) => <Link key={s.id} to="/underwriting/$submissionId" params={{ submissionId: s.id }} className="flex items-center gap-3 px-3 py-2 text-xs hover:bg-secondary"><span className="font-semibold">{s.id}</span><span className="text-muted-foreground">{s.insured} · {s.line}</span><span className="ml-auto hidden sm:inline">{s.premium ? compactUsd(s.premium) : "—"}</span><UwPriorityBadge priority={s.priority} /></Link>)}</div>
+        <div className="mt-3 divide-y divide-border rounded-lg border border-border">{a.rows.map((s) => <Link key={s.id} to="/underwriting/$submissionId" params={{ submissionId: s.id }} className="flex items-center gap-3 px-3 py-2 text-xs hover:bg-secondary"><span className="font-semibold">{s.id}</span><span className="text-muted-foreground">{s.insured} · {s.line}</span><span className="ml-auto hidden sm:inline">{s.premium ? compactUsd(s.premium) : "Not set"}</span><UwPriorityBadge priority={s.priority} /></Link>)}</div>
         <p className="mt-3 text-xs leading-5 text-muted-foreground">{a.note}</p>
       </div>)}
     </section> : null}

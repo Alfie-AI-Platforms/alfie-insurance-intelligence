@@ -157,7 +157,7 @@ function ClaimWorkspace() {
         {thinking ? <div className="flex items-center gap-3 text-xs text-muted-foreground"><AlfieMark /><span className="animate-pulse">Reviewing claim evidence and policy…</span></div> : null}
         <div ref={endRef} />
     </div>
-    <div className="border-t border-border p-4"><AlfieComposer value={input} onChange={setInput} onSend={send} pending={pending} placeholder="Ask Alfie about this claim…" /><p className="mt-2 text-[12px] leading-4 text-muted-foreground">Alfie prepares analysis and drafts. Coverage, liability, and settlement decisions remain with authorized adjusters.</p></div>
+    <div className="border-t border-border p-4"><AlfieComposer value={input} onChange={setInput} onSend={send} pending={pending} placeholder="Ask Alfie…" /><p className="mt-2 text-[12px] leading-4 text-muted-foreground">Alfie prepares analysis and drafts. Coverage, liability, and settlement decisions remain with authorized adjusters.</p></div>
   </aside>;
 
   return <AppShell rightPanel={alfieRail}><div className="flex h-full flex-col">
