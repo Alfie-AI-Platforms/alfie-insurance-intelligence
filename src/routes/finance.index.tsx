@@ -349,8 +349,8 @@ function FinanceOverview() {
             <AlfieMark className="size-7 rounded-lg" />
             <h2 className="text-sm font-semibold">Ask Alfie about your finances.</h2>
           </div>
-        
-      <div className="sticky bottom-0 z-10 -mx-4 -mb-4 mt-4 border-t border-border bg-panel px-4 pb-4 pt-3">
+    </section>
+    <div className="sticky bottom-0 z-20 -mx-5 mt-6 border-t border-border bg-background px-5 pb-4 pt-3 lg:-mx-10 lg:px-10">
           <div className="scrollbar-none mb-2.5 flex gap-2 overflow-x-auto pb-0.5">
             {prompts.map((p) => (
               <Button
@@ -371,7 +371,6 @@ function FinanceOverview() {
             placeholder="Ask Alfie to investigate financial activity, analyze performance, or prepare a report..."
           />
       </div>
-    </section>
       </div>
     </AppShell>
   );

@@ -112,11 +112,10 @@ function PolicyPage() {
         <div className="mt-3 divide-y divide-border rounded-lg border border-border">{a.rows.map((x) => <Link key={x.id} to="/policy/$policyId" params={{ policyId: x.id }} className="flex items-center gap-3 px-3 py-2 text-xs hover:bg-secondary"><span className="font-semibold">{x.id}</span><span className="text-muted-foreground">{x.holder} · {x.line}</span><span className="ml-auto hidden sm:inline">Exp. {x.expiration}</span><PolicyStatusBadge status={x.status} /></Link>)}</div>
         <p className="mt-3 text-xs leading-5 text-muted-foreground">{a.note}</p>
       </div>)}
-    
-      <div className="sticky bottom-0 z-10 -mx-4 -mb-4 mt-4 border-t border-border bg-panel px-4 pb-4 pt-3">
+    </section>
+    <div className="sticky bottom-0 z-20 -mx-5 mt-6 border-t border-border bg-background px-5 pb-4 pt-3 lg:-mx-10 lg:px-10">
       <div className="scrollbar-none mb-2.5 flex gap-2 overflow-x-auto pb-0.5">{examples.map((ex) => <Button key={ex} variant="secondary" size="sm" className="h-auto shrink-0 whitespace-nowrap py-1.5 font-normal" onClick={() => ask(ex)}><Sparkle className="size-3 shrink-0 text-primary" />{ex}</Button>)}</div>
       <AlfieComposer value={prompt} onChange={setPrompt} onSend={ask} placeholder="Ask Alfie about your policies..." />
       </div>
-    </section>
   </div></AppShell>;
 }
