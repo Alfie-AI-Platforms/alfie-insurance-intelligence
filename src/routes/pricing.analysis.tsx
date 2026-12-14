@@ -84,7 +84,7 @@ function AnalysisWorkspace() {
         {thinking ? <div className="flex items-center gap-3 text-sm text-muted-foreground"><AlfieMark /><span className="animate-pulse">Alfie is retrieving authorized data and validating sources…</span></div> : null}
         <div ref={end} />
       </div>
-      <div className="sticky bottom-0 bg-background pb-5 pt-2"><div className="mb-2 flex flex-wrap gap-1.5">{followUps.map((f) => <button key={f} onClick={() => send(f)} className="rounded-full border border-border bg-card px-2.5 py-1 text-[13px] text-muted-foreground hover:text-foreground">{f}</button>)}</div>
+      <div className="sticky bottom-0 bg-background pb-5 pt-2"><div className="scrollbar-none mb-2 flex gap-1.5 overflow-x-auto pb-0.5">{followUps.map((f) => <button key={f} onClick={() => send(f)} className="shrink-0 whitespace-nowrap rounded-full border border-border bg-card px-2.5 py-1 text-[13px] text-muted-foreground hover:text-foreground">{f}</button>)}</div>
         <AlfieComposer value={input} onChange={setInput} onSend={send} placeholder="Ask a follow-up about this analysis…" /></div>
     </div>
     <Dialog open={!!confirm} onOpenChange={(o) => !o && setConfirm(null)}><DialogContent><DialogHeader><DialogTitle>Add to permanent repository?</DialogTitle><DialogDescription>These files will be added to the organization's actuarial data repository and become available to other authorized users and agents. Conversation attachments are not saved permanently unless you confirm.</DialogDescription></DialogHeader>

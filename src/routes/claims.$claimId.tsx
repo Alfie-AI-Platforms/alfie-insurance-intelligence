@@ -90,8 +90,8 @@ function ClaimWorkspace() {
   const [confirm, setConfirm] = useState<Msg | null>(null);
   const [audit, setAudit] = useState<AuditEvent[]>(seedAudit);
   const [notice, setNotice] = useState("");
-  const endRef = useRef<HTMLDivElement>(null);
-  useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" }); }, [messages, thinking]);
+  const scrolledRef = useRef(false);
+  useEffect(() => { if (!scrolledRef.current) { scrolledRef.current = true; return; } const end = [...document.querySelectorAll<HTMLElement>("[data-alfie-end]")].find((el) => el.offsetParent !== null); end?.scrollIntoView({ behavior: "smooth", block: "end" }); }, [messages, thinking]);
 
   const now = () => new Date().toLocaleString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false });
   const log = (e: Omit<AuditEvent, "time">) => setAudit((a) => [{ time: now(), ...e }, ...a]);
@@ -143,9 +143,7 @@ function ClaimWorkspace() {
   };
   const attachEvidence = (e: Evidence) => { setPending((p) => (p.some((x) => x.id === e.id) ? p : [...p, { id: e.id, name: e.name, size: 200000, type: "", isImage: e.isImage, url: e.url }])); setPreview(null); };
 
-  const alfieRail = <aside className="scrollbar-thin hidden w-[360px] shrink-0 flex-col border-l border-border bg-panel xl:flex">
-    <div className="border-b border-border p-4"><AlfiePanelHeader context={`Claim ${claim.id} · ${claim.type}`} /></div>
-    <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-4">
+  const conversation = <>
       {messages.map((m) => m.role === "user" ? <div key={m.id} className="flex flex-col items-end gap-2">
           {m.files?.length ? <><div className="flex flex-wrap justify-end gap-2">{m.files.map((f) => <AttachmentChip key={f.id} file={f} />)}</div><div className="flex items-center gap-2 text-[12px] text-muted-foreground"><Paperclip className="size-3" />{m.files.length} attachment{m.files.length > 1 ? "s" : ""} ready for analysis · Use in this conversation{m.attached ? <span className="text-positive">· Attached to claim</span> : <Button size="sm" variant="ghost" className="h-6 px-2 text-[12px]" onClick={() => setConfirm(m)}><Upload className="size-3" />Attach to Claim</Button>}</div></> : null}
           <div className="max-w-[80%] rounded-2xl bg-ink px-4 py-2.5 text-sm text-ink-foreground">{m.text}</div>
@@ -155,7 +153,13 @@ function ClaimWorkspace() {
           {m.id === "m0" ? <div className="mt-4 flex flex-wrap gap-2">{prompts.map((p) => <Button key={p} size="sm" variant="secondary" className="max-w-full font-normal" onClick={() => send(p)}><Sparkle className="size-3 shrink-0 text-primary" /><span className="truncate">{p}</span></Button>)}</div> : null}
         </div></div>)}
         {thinking ? <div className="flex items-center gap-3 text-xs text-muted-foreground"><AlfieMark /><span className="animate-pulse">Reviewing claim evidence and policy…</span></div> : null}
-        <div ref={endRef} />
+  </>;
+
+  const alfieRail = <aside className="scrollbar-thin hidden w-[360px] shrink-0 flex-col border-l border-border bg-panel xl:flex">
+    <div className="border-b border-border p-4"><AlfiePanelHeader context={`Claim ${claim.id} · ${claim.type}`} /></div>
+    <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-4">
+      {conversation}
+        <div data-alfie-end />
     </div>
     <div className="border-t border-border p-4"><AlfieComposer value={input} onChange={setInput} onSend={send} pending={pending} placeholder="Ask Alfie…" /><p className="mt-2 text-[12px] leading-4 text-muted-foreground">Alfie prepares analysis and drafts. Coverage, liability, and settlement decisions remain with authorized adjusters.</p></div>
   </aside>;
@@ -209,12 +213,27 @@ function ClaimWorkspace() {
       </Section>
       <Section title="Analysis">
         {([["Damage Analysis", "Available", "text-positive"], ["Coverage Review", "Needs Review", "text-warning"], ["Missing Information", "2 Items", "text-warning"], ["Risk Indicators", "1 Flag", "text-destructive"]] as const).map(([k, v, tone]) => <button key={k} onClick={() => send(k === "Damage Analysis" ? "Compare the repair estimate with the damage photos." : k === "Coverage Review" ? "Check the policy information." : k === "Missing Information" ? "What information is missing?" : "Show me potential risk or fraud indicators.")} className="flex w-full items-center justify-between rounded-md px-2 py-1.5 text-xs hover:bg-secondary"><span>{k}</span><span className={`font-medium ${tone}`}>{v}</span></button>)}
-        <p className="mt-2 px-2 text-[12px] leading-4 text-muted-foreground">Analysis opens in the Alfie rail. AI analysis supports adjuster judgment. It is not a coverage, liability, or settlement decision.</p>
+        <p className="mt-2 px-2 text-[12px] leading-4 text-muted-foreground">Analysis opens in the Alfie conversation. AI analysis supports adjuster judgment. It is not a coverage, liability, or settlement decision.</p>
       </Section>
       <Section title="Workflow">
         <ol className="space-y-0.5">{workflow.map((step, i) => <li key={step} className={`flex items-center gap-2.5 rounded-md px-2 py-1.5 text-xs ${i === CURRENT ? "bg-primary/10 font-semibold text-primary" : i < CURRENT ? "text-foreground" : "text-muted-foreground"}`}>{i < CURRENT ? <Check className="size-3.5 text-positive" /> : i === CURRENT ? <ChevronDown className="size-3.5 -rotate-90" /> : <Circle className="size-3" />}{step}{i === CURRENT ? <span className="ml-auto text-[12px] font-medium">Current</span> : null}</li>)}</ol>
       </Section>
     </div></div>}
+    {/* Below xl the rail is hidden, so the conversation lives in the page
+        flow and the composer becomes the fixed bottom dock. */}
+    <section className="border-t border-border px-5 py-5 lg:px-8 xl:hidden" aria-label="Ask Alfie about this file">
+      <div className="mx-auto max-w-3xl">
+        <AlfiePanelHeader context={`Claim ${claim.id} · ${claim.type}`} />
+        <div className="mt-5 space-y-5">{conversation}</div>
+        <div data-alfie-end />
+        <p className="mt-5 text-[12px] leading-4 text-muted-foreground">Alfie prepares analysis and drafts. Coverage, liability, and settlement decisions remain with authorized adjusters.</p>
+      </div>
+    </section>
+    <div className="h-36 shrink-0 xl:hidden" aria-hidden="true" />
+    <div className="alfie-dock border-t border-border bg-background pb-3 pt-2.5 xl:hidden"><div className="mx-auto w-full max-w-3xl px-5 lg:px-8">
+      <div className="scrollbar-none mb-2.5 flex gap-2 overflow-x-auto pb-0.5">{prompts.slice(0, 4).map((p) => <Button key={p} variant="secondary" size="sm" className="h-auto shrink-0 whitespace-nowrap py-1.5 font-normal" onClick={() => send(p)}><Sparkle className="size-3 shrink-0 text-primary" />{p}</Button>)}</div>
+      <AlfieComposer value={input} onChange={setInput} onSend={send} pending={pending} placeholder="Ask Alfie…" />
+    </div></div>
     <Dialog open={!!preview} onOpenChange={(o) => !o && setPreview(null)}><DialogContent className="max-w-2xl">{preview ? <><DialogHeader><DialogTitle>{preview.label}</DialogTitle><DialogDescription>{fileExt(preview.name)} · {preview.name} · {preview.size}</DialogDescription></DialogHeader>
       {preview.isImage ? <img src={preview.url} alt={preview.label} className="w-full rounded-lg" /> : <DocumentSheet summary={preview.summary} sections={evidenceSections[preview.id] ?? []} />}
       <DialogFooter className="flex-wrap gap-2 sm:justify-start"><Button size="sm" variant="secondary" onClick={() => download(preview)}><Download className="size-3.5" />Download</Button><Button size="sm" variant="secondary" onClick={() => { const e = preview; setPreview(null); send(`Analyze ${e.label}.`, [{ id: e.id, name: e.name, size: 200000, type: "", isImage: e.isImage, url: e.url }]); }}><Sparkle className="size-3.5" />Analyze with Alfie</Button><Button size="sm" variant="secondary" onClick={() => attachEvidence(preview)}><Paperclip className="size-3.5" />Attach to conversation</Button></DialogFooter></> : null}</DialogContent></Dialog>

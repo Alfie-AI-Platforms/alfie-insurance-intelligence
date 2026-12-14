@@ -124,8 +124,8 @@ function PolicyWorkspace() {
   const [issued, setIssued] = useState(pol.status !== "Pending Issuance");
   const [cancelReq, setCancelReq] = useState<"" | "prepared" | "submitted">("");
   const [notice, setNotice] = useState("");
-  const endRef = useRef<HTMLDivElement>(null);
-  useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" }); }, [messages, thinking]);
+  const scrolledRef = useRef(false);
+  useEffect(() => { if (!scrolledRef.current) { scrolledRef.current = true; return; } const end = [...document.querySelectorAll<HTMLElement>("[data-alfie-end]")].find((el) => el.offsetParent !== null); end?.scrollIntoView({ behavior: "smooth", block: "end" }); }, [messages, thinking]);
 
   const allowed = (p: Permission) => can(role, p);
   const now = () => new Date().toLocaleString("en-US", { month: "short", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
@@ -180,9 +180,7 @@ function PolicyWorkspace() {
   const download = (d: Doc) => { const a = document.createElement("a"); a.href = d.url ?? URL.createObjectURL(new Blob([`${d.label}\n\n${d.summary}`], { type: "text/plain" })); a.download = d.url ? d.name : `${d.name}.txt`; a.click(); };
   const toAttachment = (d: Doc): Attachment => ({ id: d.id, name: d.name, size: 180000, type: "", isImage: !!d.isImage, url: d.url });
 
-  const panel = <aside className="scrollbar-thin hidden w-[360px] shrink-0 flex-col border-l border-border bg-panel xl:flex">
-    <div className="border-b border-border p-4"><AlfiePanelHeader context={`Policy ${pol.id} · ${pol.line}`} /></div>
-    <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-4">
+  const conversation = <>
       {messages.map((m) => m.role === "user" ? <div key={m.id} className="flex flex-col items-end gap-2">
           {m.files?.length ? <><div className="flex flex-wrap justify-end gap-2">{m.files.map((f) => <AttachmentChip key={f.id} file={f} />)}</div><div className="flex items-center gap-2 text-[12px] text-muted-foreground"><Paperclip className="size-3" />{m.files.length} attachment{m.files.length > 1 ? "s" : ""} ready for analysis · Use in this Conversation{m.attached ? <span className="text-positive">· Attached to policy</span> : <Button size="sm" variant="ghost" className="h-6 px-2 text-[12px]" onClick={() => setConfirm(m)}><Upload className="size-3" />Attach to Policy</Button>}</div></> : null}
           <div className="max-w-[80%] rounded-2xl bg-ink px-4 py-2.5 text-sm text-ink-foreground">{m.text}</div>
@@ -192,7 +190,13 @@ function PolicyWorkspace() {
           {m.id === "m0" ? <div className="mt-4 flex flex-wrap gap-2">{prompts.map((p) => <Button key={p} size="sm" variant="secondary" className="max-w-full font-normal" onClick={() => send(p)}><Sparkle className="size-3 shrink-0 text-primary" /><span className="truncate">{p}</span></Button>)}</div> : null}
         </div></div>)}
         {thinking ? <div className="flex items-center gap-3 text-xs text-muted-foreground"><AlfieMark /><span className="animate-pulse">Policy Agent is reviewing the policy record…</span></div> : null}
-        <div ref={endRef} />
+  </>;
+
+  const panel = <aside className="scrollbar-thin hidden w-[360px] shrink-0 flex-col border-l border-border bg-panel xl:flex">
+    <div className="border-b border-border p-4"><AlfiePanelHeader context={`Policy ${pol.id} · ${pol.line}`} /></div>
+    <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-4">
+      {conversation}
+        <div data-alfie-end />
     </div>
     <div className="border-t border-border p-4"><AlfieComposer value={input} onChange={setInput} onSend={send} pending={pending} placeholder="Ask Alfie…" /><p className="mt-2 text-[12px] leading-4 text-muted-foreground">Alfie prepares policy changes. Issuance, endorsements, renewals, and cancellations require authorized human approval.</p></div>
   </aside>;
@@ -279,6 +283,21 @@ function PolicyWorkspace() {
     </div></div>
 
 }
+    {/* Below xl the rail is hidden, so the conversation lives in the page
+        flow and the composer becomes the fixed bottom dock. */}
+    <section className="border-t border-border px-5 py-5 lg:px-8 xl:hidden" aria-label="Ask Alfie about this file">
+      <div className="mx-auto max-w-3xl">
+        <AlfiePanelHeader context={`Policy ${pol.id} · ${pol.line}`} />
+        <div className="mt-5 space-y-5">{conversation}</div>
+        <div data-alfie-end />
+        <p className="mt-5 text-[12px] leading-4 text-muted-foreground">Alfie prepares policy changes. Issuance, endorsements, renewals, and cancellations require authorized human approval.</p>
+      </div>
+    </section>
+    <div className="h-36 shrink-0 xl:hidden" aria-hidden="true" />
+    <div className="alfie-dock border-t border-border bg-background pb-3 pt-2.5 xl:hidden"><div className="mx-auto w-full max-w-3xl px-5 lg:px-8">
+      <div className="scrollbar-none mb-2.5 flex gap-2 overflow-x-auto pb-0.5">{prompts.slice(0, 4).map((p) => <Button key={p} variant="secondary" size="sm" className="h-auto shrink-0 whitespace-nowrap py-1.5 font-normal" onClick={() => send(p)}><Sparkle className="size-3 shrink-0 text-primary" />{p}</Button>)}</div>
+      <AlfieComposer value={input} onChange={setInput} onSend={send} pending={pending} placeholder="Ask Alfie…" />
+    </div></div>
     <Dialog open={!!preview} onOpenChange={(o) => !o && setPreview(null)}><DialogContent className="max-w-2xl">{preview ? <><DialogHeader><DialogTitle>{preview.label}</DialogTitle><DialogDescription>{fileExt(preview.name)} · {preview.name} · {preview.date}</DialogDescription></DialogHeader>
       {preview.isImage && preview.url ? <img src={preview.url} alt={preview.label} className="w-full rounded-lg" /> : <DocumentSheet summary={preview.summary} sections={docSections[preview.id] ?? []} />}
       <DialogFooter className="flex-wrap gap-2 sm:justify-start"><Button size="sm" variant="secondary" onClick={() => download(preview)}><Download className="size-3.5" />Download</Button><Button size="sm" variant="secondary" onClick={() => { const d = preview; setPreview(null); send(d.label === "Inspection Report" || d.label === "Proof of Insurance" ? "Find inconsistencies in the policy documents." : "Summarize this policy."); }}><Sparkle className="size-3.5" />Analyze with Alfie</Button><Button size="sm" variant="secondary" onClick={() => { const d = preview; setPending((p) => (p.some((x) => x.id === d.id) ? p : [...p, toAttachment(d)])); setPreview(null); }}><Paperclip className="size-3.5" />Attach to Conversation</Button></DialogFooter></> : null}</DialogContent></Dialog>

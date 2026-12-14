@@ -114,8 +114,8 @@ function SubmissionWorkspace() {
   const [pricingRun, setPricingRun] = useState(false);
   const [audit, setAudit] = useState<UwAuditEvent[]>(seedUwAudit);
   const [notice, setNotice] = useState("");
-  const endRef = useRef<HTMLDivElement>(null);
-  useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" }); }, [messages, thinking]);
+  const scrolledRef = useRef(false);
+  useEffect(() => { if (!scrolledRef.current) { scrolledRef.current = true; return; } const end = [...document.querySelectorAll<HTMLElement>("[data-alfie-end]")].find((el) => el.offsetParent !== null); end?.scrollIntoView({ behavior: "smooth", block: "end" }); }, [messages, thinking]);
 
   const now = () => new Date().toLocaleString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false });
   const log = (e: Omit<UwAuditEvent, "time">) => setAudit((a) => [{ time: now(), ...e }, ...a]);
@@ -178,9 +178,7 @@ function SubmissionWorkspace() {
   };
   const toAttachment = (d: Doc): Attachment => ({ id: d.id, name: d.name, size: 200000, type: "", isImage: d.isImage, url: d.url });
 
-  const panel = <aside className="scrollbar-thin hidden w-[360px] shrink-0 flex-col border-l border-border bg-panel xl:flex">
-    <div className="border-b border-border p-4"><AlfiePanelHeader context={`Submission ${sub.id} · ${sub.line}`} /></div>
-    <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-4">
+  const conversation = <>
       {messages.map((m) => m.role === "user" ? <div key={m.id} className="flex flex-col items-end gap-2">
           {m.files?.length ? <><div className="flex flex-wrap justify-end gap-2">{m.files.map((f) => <AttachmentChip key={f.id} file={f} />)}</div><div className="flex items-center gap-2 text-[12px] text-muted-foreground"><Paperclip className="size-3" />{m.files.length} attachment{m.files.length > 1 ? "s" : ""} ready for analysis · Use in this conversation{m.attached ? <span className="text-positive">· Added to submission</span> : <Button size="sm" variant="ghost" className="h-6 px-2 text-[12px]" onClick={() => setConfirm(m)}><Upload className="size-3" />Add to Submission</Button>}</div></> : null}
           <div className="max-w-[80%] rounded-2xl bg-ink px-4 py-2.5 text-sm text-ink-foreground">{m.text}</div>
@@ -190,7 +188,13 @@ function SubmissionWorkspace() {
           {m.id === "m0" ? <div className="mt-4 flex flex-wrap gap-2">{prompts.map((p) => <Button key={p} size="sm" variant="secondary" className="max-w-full font-normal" onClick={() => send(p)}><Sparkle className="size-3 shrink-0 text-primary" /><span className="truncate">{p}</span></Button>)}</div> : null}
         </div></div>)}
         {thinking ? <div className="flex items-center gap-3 text-xs text-muted-foreground"><AlfieMark /><span className="animate-pulse">Reviewing submission package and appetite guides…</span></div> : null}
-        <div ref={endRef} />
+  </>;
+
+  const panel = <aside className="scrollbar-thin hidden w-[360px] shrink-0 flex-col border-l border-border bg-panel xl:flex">
+    <div className="border-b border-border p-4"><AlfiePanelHeader context={`Submission ${sub.id} · ${sub.line}`} /></div>
+    <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-4">
+      {conversation}
+        <div data-alfie-end />
     </div>
     <div className="border-t border-border p-4"><AlfieComposer value={input} onChange={setInput} onSend={send} pending={pending} placeholder="Ask Alfie…" /><p className="mt-2 text-[12px] leading-4 text-muted-foreground">Alfie reads, extracts, and prepares. Acceptance, pricing, and binding decisions remain with authorized underwriters.</p></div>
   </aside>;
@@ -261,13 +265,28 @@ function SubmissionWorkspace() {
       </Section>
       <Section title="Assessment">
         {([["Submission Completeness", "92%", "text-positive", "What information is missing?"], ["Appetite", "Referral", "text-warning", "Is this risk within our appetite?"], ["Risk Level", "Moderate", "text-warning", "What are the biggest risk factors?"], ["Missing Information", "2 Items", "text-warning", "What information is missing?"], ["Pricing Review", "Recommended", "text-primary", "Give me the pricing factors I should consider."]] as const).map(([k, v, tone, q]) => <button key={k} onClick={() => send(q)} className="flex w-full items-center justify-between rounded-md px-2 py-1.5 text-xs hover:bg-secondary"><span>{k}</span><span className={`font-medium ${tone}`}>{v}</span></button>)}
-        <p className="mt-2 px-2 text-[12px] leading-4 text-muted-foreground">Assessment opens in the Alfie rail. AI assessment prepares the file for review. It is not an underwriting decision.</p>
+        <p className="mt-2 px-2 text-[12px] leading-4 text-muted-foreground">Assessment opens in the Alfie conversation. AI assessment prepares the file for review. It is not an underwriting decision.</p>
       </Section>
       <Section title="Workflow">
         <ol className="space-y-0.5">{workflow.map((step, i) => <li key={step} className={`flex items-center gap-2.5 rounded-md px-2 py-1.5 text-xs ${i === CURRENT ? "bg-primary/10 font-semibold text-primary" : i < CURRENT ? "text-foreground" : "text-muted-foreground"}`}>{i < CURRENT ? <Check className="size-3.5 text-positive" /> : i === CURRENT ? <ChevronDown className="size-3.5 -rotate-90" /> : <Circle className="size-3" />}{step}{i === CURRENT ? <span className="ml-auto text-[12px] font-medium">Current</span> : null}</li>)}</ol>
         <p className="mt-2 px-2 text-[12px] leading-4 text-muted-foreground">Alfie completed preparation steps. The decision-ready file is with the underwriter.</p>
       </Section>
     </div></div>}
+    {/* Below xl the rail is hidden, so the conversation lives in the page
+        flow and the composer becomes the fixed bottom dock. */}
+    <section className="border-t border-border px-5 py-5 lg:px-8 xl:hidden" aria-label="Ask Alfie about this file">
+      <div className="mx-auto max-w-3xl">
+        <AlfiePanelHeader context={`Submission ${sub.id} · ${sub.line}`} />
+        <div className="mt-5 space-y-5">{conversation}</div>
+        <div data-alfie-end />
+        <p className="mt-5 text-[12px] leading-4 text-muted-foreground">Alfie reads, extracts, and prepares. Acceptance, pricing, and binding decisions remain with authorized underwriters.</p>
+      </div>
+    </section>
+    <div className="h-36 shrink-0 xl:hidden" aria-hidden="true" />
+    <div className="alfie-dock border-t border-border bg-background pb-3 pt-2.5 xl:hidden"><div className="mx-auto w-full max-w-3xl px-5 lg:px-8">
+      <div className="scrollbar-none mb-2.5 flex gap-2 overflow-x-auto pb-0.5">{prompts.slice(0, 4).map((p) => <Button key={p} variant="secondary" size="sm" className="h-auto shrink-0 whitespace-nowrap py-1.5 font-normal" onClick={() => send(p)}><Sparkle className="size-3 shrink-0 text-primary" />{p}</Button>)}</div>
+      <AlfieComposer value={input} onChange={setInput} onSend={send} pending={pending} placeholder="Ask Alfie…" />
+    </div></div>
     <Dialog open={!!preview} onOpenChange={(o) => !o && setPreview(null)}><DialogContent className="max-w-2xl">{preview ? <><DialogHeader><DialogTitle>{preview.label}</DialogTitle><DialogDescription>{fileExt(preview.name)} · {preview.name} · {preview.size}</DialogDescription></DialogHeader>
       {preview.isImage ? <img src={preview.url} alt={preview.label} className="w-full rounded-lg" /> : <DocumentSheet summary={preview.summary} sections={docSections[preview.id] ?? []} />}
       <DialogFooter className="flex-wrap gap-2 sm:justify-start"><Button size="sm" variant="secondary" onClick={() => download(preview)}><Download className="size-3.5" />Download</Button><Button size="sm" variant="secondary" onClick={() => { const d = preview; setPreview(null); send(d.isImage ? "Review these property photos for underwriting concerns." : `Analyze the ${d.label}.`, d.isImage ? [toAttachment(d)] : []); }}><Sparkle className="size-3.5" />Analyze with Alfie</Button><Button size="sm" variant="secondary" onClick={() => { const d = preview; setPending((p) => (p.some((x) => x.id === d.id) ? p : [...p, toAttachment(d)])); setPreview(null); }}><Paperclip className="size-3.5" />Attach to conversation</Button></DialogFooter></> : null}</DialogContent></Dialog>

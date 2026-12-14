@@ -136,7 +136,7 @@ function WorkspaceShell({ children, rightPanel }: { children: ReactNode; rightPa
     <div className="workspace-type flex h-screen overflow-hidden bg-background text-foreground" style={{ "--dock-left": navOpen ? "276px" : "44px" } as CSSProperties}>
       {/* Slim icon rail: always black, icons white, day and night */}
       <aside className="flex w-11 shrink-0 flex-col items-center bg-black py-2.5 text-white">
-        <Link to="/" className="alfie-gradient flex size-7 items-center justify-center rounded-full text-white" title="Alfie Home">
+        <Link to="/" className="alfie-gradient flex size-7 items-center max-md:size-9 justify-center rounded-full text-white" title="Alfie Home">
           <ShieldCheck className="size-4" />
         </Link>
         <nav className="mt-5 flex flex-col items-center gap-1" aria-label="Workspace sections">
@@ -149,7 +149,7 @@ function WorkspaceShell({ children, rightPanel }: { children: ReactNode; rightPa
                 key={group.title || "home"}
                 to={first[1]}
                 title={group.title || "Home"}
-                className={`flex size-8 items-center justify-center rounded-lg text-white transition-colors hover:bg-white/10 ${active ? "bg-white/15" : "opacity-70 hover:opacity-100"}`}
+                className={`flex size-8 items-center justify-center rounded-lg text-white max-md:size-10 transition-colors hover:bg-white/10 ${active ? "bg-white/15" : "opacity-70 hover:opacity-100"}`}
               >
                 <Icon className="size-[18px]" strokeWidth={1.8} />
               </Link>
@@ -163,14 +163,14 @@ function WorkspaceShell({ children, rightPanel }: { children: ReactNode; rightPa
             title={navOpen ? "Close navigation" : "Expand navigation"}
             aria-label={navOpen ? "Close navigation" : "Expand navigation"}
             aria-expanded={navOpen}
-            className="flex size-8 items-center justify-center rounded-lg text-white opacity-70 transition-colors hover:bg-white/10 hover:opacity-100"
+            className="flex size-8 items-center justify-center rounded-lg text-white max-md:size-10 opacity-70 transition-colors hover:bg-white/10 hover:opacity-100"
           >
             {navOpen ? <ChevronLeft className="size-[18px]" /> : <ChevronRight className="size-[18px]" />}
           </button>
-          <Link to="/settings" title="Settings" className="flex size-8 items-center justify-center rounded-lg text-white opacity-70 transition-colors hover:bg-white/10 hover:opacity-100">
+          <Link to="/settings" title="Settings" className="flex size-8 items-center justify-center rounded-lg text-white max-md:size-10 opacity-70 transition-colors hover:bg-white/10 hover:opacity-100">
             <Settings className="size-[18px]" strokeWidth={1.8} />
           </Link>
-          <div className="flex size-7 items-center justify-center rounded-full bg-avatar text-[12px] font-semibold text-avatar-foreground">JD</div>
+          <div className="flex size-7 items-center justify-center rounded-full bg-avatar max-md:size-9 text-[12px] font-semibold text-avatar-foreground">JD</div>
         </div>
       </aside>
 
@@ -247,11 +247,11 @@ function WorkspaceShell({ children, rightPanel }: { children: ReactNode; rightPa
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Top bar: search left in the same position, day/night top right */}
-        <header className="flex h-11 shrink-0 items-center gap-4 border-b border-border px-3">
-          <div className="relative w-[36%] min-w-[220px]">
+        <header className="flex h-11 shrink-0 items-center gap-2 border-b border-border px-3 sm:gap-4">
+          <div className="relative min-w-0 flex-1 sm:w-[36%] sm:min-w-[220px] sm:flex-none">
             <SearchField />
           </div>
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex shrink-0 items-center gap-2">
             <span className="mr-2 hidden text-sm font-medium lg:block">$128.4M</span>
             <button
               type="button"
@@ -415,13 +415,13 @@ function SearchField() {
       onChange={(e) => { setQuery(e.target.value); setOpen(true); }}
       onFocus={() => setOpen(true)}
       onKeyDown={(e) => { if (e.key === "Escape") close(); }}
-      className="h-10 w-full rounded-md border border-border bg-secondary/50 pl-10 pr-4 text-sm outline-none placeholder:text-muted-foreground focus:border-brand-teal focus:ring-2 focus:ring-brand-cyan/25"
+      className="h-10 w-full truncate rounded-md border border-border bg-secondary/50 pl-10 pr-4 text-sm outline-none placeholder:text-muted-foreground focus:border-brand-teal focus:ring-2 focus:ring-brand-cyan/25"
       placeholder="Search across claims, policies, customers, or ask Alfie…"
       aria-label="Global search"
     />
     {showPanel ? <>
       <button type="button" aria-hidden="true" tabIndex={-1} className="fixed inset-0 z-40 cursor-default" onClick={close} />
-      <div className="absolute left-0 right-0 top-12 z-50 overflow-hidden rounded-xl border border-border bg-popover py-1.5 shadow-workspace">
+      <div className="absolute left-0 top-12 z-50 w-[calc(100vw-4.25rem)] max-w-[420px] overflow-hidden rounded-xl border border-border bg-popover py-1.5 shadow-workspace sm:right-0 sm:w-auto sm:max-w-none">
         <Link to="/chats" className="flex w-full items-center gap-3 px-3 py-2 text-left hover:bg-secondary/60" onClick={close}>
           <span className="alfie-gradient flex size-6 shrink-0 items-center justify-center rounded-md text-white"><Sparkles className="size-3.5" /></span>
           <span className="min-w-0 flex-1 truncate text-sm">Ask Alfie: <span className="font-medium">“{query.trim()}”</span></span>

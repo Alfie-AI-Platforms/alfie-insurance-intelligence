@@ -712,13 +712,14 @@ function ReportsPage() {
       </div>
 
       <Dialog open={!!preview} onOpenChange={(o) => !o && setPreview(null)}>
-        <DialogContent className="max-w-2xl">
-          <DialogHeader>
+        <DialogContent className="flex max-w-2xl flex-col overflow-hidden">
+          <DialogHeader className="shrink-0 pr-8">
             <DialogTitle>{preview?.name}</DialogTitle>
             <DialogDescription>{preview?.description}</DialogDescription>
           </DialogHeader>
           {preview ? (
-            <div className="space-y-3 text-sm leading-6">
+            <>
+            <div className="min-h-0 flex-1 space-y-3 overflow-y-auto pr-1 text-sm leading-6">
               {reportContent[preview.id] ? (
                 <div className="rounded-xl border border-border bg-card p-5">
                   <div>
@@ -770,6 +771,8 @@ function ReportsPage() {
                 {preview.status.toLowerCase()}. If a source was incomplete when it ran, the gap is
                 flagged in the report rather than treated as complete.
               </p>
+            </div>
+            <div className="shrink-0">
               <div className="flex flex-wrap items-center gap-2">
                 <Button
                   size="sm"
@@ -815,8 +818,9 @@ function ReportsPage() {
                   <Share2 className="size-3.5" /> Share
                 </Button>
               </div>
-              {shareNote ? <p className="text-xs font-medium text-positive">{shareNote}</p> : null}
+              {shareNote ? <p className="mt-2 text-xs font-medium text-positive">{shareNote}</p> : null}
             </div>
+            </>
           ) : null}
         </DialogContent>
       </Dialog>

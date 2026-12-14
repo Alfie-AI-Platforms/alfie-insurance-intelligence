@@ -439,7 +439,7 @@ function FinanceAnalysis() {
   const { q } = Route.useSearch();
   const [messages, setMessages] = useState<Msg[]>([]);
   const [prompt, setPrompt] = useState("");
-  const [rightOpen, setRightOpen] = useState(true);
+  const [rightOpen, setRightOpen] = useState(false);
   const [repoFile, setRepoFile] = useState<Attachment | null>(null);
   const [repoDone, setRepoDone] = useState<string[]>([]);
   const started = useRef(false);
@@ -474,7 +474,7 @@ function FinanceAnalysis() {
 
   const rightPanel = (
     <aside
-      className={`${rightOpen ? "flex" : "hidden"} absolute inset-y-0 right-0 z-20 w-[320px] flex-col overflow-y-auto border-l border-border bg-panel p-5 shadow-workspace xl:relative xl:flex xl:shadow-none`}
+      className={`${rightOpen ? "flex" : "hidden"} absolute inset-y-0 right-0 z-20 w-[320px] max-w-[calc(100vw-3.5rem)] flex-col overflow-y-auto border-l border-border bg-panel p-5 shadow-workspace xl:relative xl:flex xl:shadow-none`}
     >
       <div className="mb-5 flex items-center justify-between">
         <h2 className="text-sm font-semibold">Financial context</h2>
@@ -809,12 +809,12 @@ function FinanceAnalysis() {
         </div>
 
         <div className="sticky bottom-0 mt-6 bg-background pb-1 pt-2">
-          <div className="mb-2 flex flex-wrap gap-1.5">
+          <div className="scrollbar-none mb-2 flex gap-1.5 overflow-x-auto pb-0.5">
             {followUps.map((f) => (
               <button
                 key={f}
                 onClick={() => ask(f)}
-                className="rounded-full border border-border px-2.5 py-1 text-[13px] text-muted-foreground hover:bg-secondary hover:text-foreground"
+                className="shrink-0 whitespace-nowrap rounded-full border border-border px-2.5 py-1 text-[13px] text-muted-foreground hover:bg-secondary hover:text-foreground"
               >
                 {f}
               </button>

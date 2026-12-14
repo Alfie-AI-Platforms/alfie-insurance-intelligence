@@ -311,9 +311,9 @@ function ChatsPage() {
           </Button>
         </>} />
 
-        <div className="mt-5 grid gap-4 lg:grid-cols-[300px_minmax(0,1fr)]">
+        <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[300px_minmax(0,1fr)]">
           {/* Conversation list */}
-          <aside className="rounded-2xl border border-border bg-card">
+          <aside className="min-w-0 rounded-2xl border border-border bg-card">
             <div className="space-y-2 border-b border-border p-3">
               <div className="relative">
                 <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
@@ -343,7 +343,7 @@ function ChatsPage() {
                 Show archived
               </label>
             </div>
-            <div className="max-h-[560px] space-y-1 overflow-y-auto p-2">
+            <div className="max-h-[300px] space-y-1 overflow-y-auto p-2 lg:max-h-[560px]">
               {visible.map((c) => (
                 <div
                   key={c.id}
@@ -375,7 +375,7 @@ function ChatsPage() {
                       className="w-full text-left"
                     >
                       <span className="flex items-center justify-between gap-2">
-                        <span className="truncate text-xs font-semibold">{c.title}</span>
+                        <span className="min-w-0 truncate text-xs font-semibold">{c.title}</span>
                         {c.archived ? (
                           <span className="shrink-0 text-[12px] font-semibold uppercase tracking-wide text-muted-foreground">
                             Archived
@@ -433,8 +433,8 @@ function ChatsPage() {
           </aside>
 
           {/* Conversation */}
-          <section className="flex min-h-[640px] flex-col rounded-2xl border border-border bg-card">
-            <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-3">
+          <section className="flex min-h-[640px] min-w-0 flex-col rounded-2xl border border-border bg-card">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-3">
               <div>
                 <p className="text-sm font-semibold">{active?.title}</p>
                 <p className="text-[13px] text-muted-foreground">
@@ -446,7 +446,7 @@ function ChatsPage() {
                 request
               </span>
             </div>
-            <div className="flex-1 space-y-5 overflow-y-auto px-5 py-5">
+            <div className="min-w-0 flex-1 space-y-5 overflow-y-auto px-4 py-5 sm:px-5">
               {messages.length === 0 ? (
                 <p className="py-10 text-center text-sm text-muted-foreground">
                   Start the conversation below. You can attach files, ask across departments, or ask
@@ -564,20 +564,20 @@ function ChatsPage() {
                   </div>
                 ) : null,
               )}
-              <div className="flex flex-wrap gap-2">
+              <div className="scrollbar-none flex gap-2 overflow-x-auto pb-0.5">
                 {suggestions.map((s) => (
                   <button
                     key={s}
                     type="button"
                     onClick={() => send(s, [])}
-                    className="rounded-full border border-border px-3 py-1.5 text-[13px] font-medium hover:bg-secondary"
+                    className="shrink-0 whitespace-nowrap rounded-full border border-border px-3 py-1.5 text-[13px] font-medium hover:bg-secondary"
                   >
                     {s}
                   </button>
                 ))}
               </div>
             </div>
-            <div className="border-t border-border px-5 py-4">
+            <div className="border-t border-border px-4 py-4 sm:px-5">
               <AlfieComposer
                 onSend={send}
                 value={draft}

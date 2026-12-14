@@ -235,14 +235,14 @@ function ReportsPage() {
           if (!o) setPreview(null);
         }}
       >
-        <DialogContent className="max-w-2xl">
-          <DialogHeader>
+        <DialogContent className="flex max-w-2xl flex-col overflow-hidden">
+          <DialogHeader className="shrink-0 pr-8">
             <DialogTitle>{preview}</DialogTitle>
             <DialogDescription>
               Preview, {period}, Northstar Mutual. Illustrative sample data.
             </DialogDescription>
           </DialogHeader>
-          <div className="max-h-[55vh] space-y-4 overflow-y-auto text-sm leading-6">
+          <div className="min-h-0 flex-1 space-y-4 overflow-y-auto pr-1 text-sm leading-6">
             <div>
               <h4 className="text-xs font-semibold uppercase tracking-wide">Executive summary</h4>
               <p className="mt-1 text-muted-foreground">
@@ -292,10 +292,7 @@ function ReportsPage() {
               </p>
             </div>
           </div>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setPreview(null)}>
-              Close
-            </Button>
+          <DialogFooter className="shrink-0">
             <Button variant="outline">
               <Download className="size-4" /> Export PDF
             </Button>
