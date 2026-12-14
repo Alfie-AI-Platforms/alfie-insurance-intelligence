@@ -63,7 +63,7 @@ function UnderwritingPage() {
   };
   const sel = "select-chevron h-8 rounded-lg border border-border bg-background pl-2.5 text-xs text-foreground outline-none focus:border-ring";
 
-  return <AppShell><div className="mx-auto max-w-6xl px-5 pb-12 pt-8 lg:px-10">
+  return <AppShell><div className="mx-auto max-w-6xl px-5 pb-40 pt-8 lg:px-10">
     <div className="flex flex-wrap items-end justify-between gap-4"><div><h1 className="text-2xl font-semibold tracking-tight">Underwriting</h1><p className="mt-2 text-sm text-muted-foreground">Evaluate risks, prioritize submissions, and make faster underwriting decisions with Alfie.</p></div><Button onClick={() => setNewOpen(true)}><Plus className="size-4" />New Submission</Button></div>
 
     <div className="relative mt-6"><Search className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" /><input value={search} onChange={(e) => setSearch(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && search.trim().split(" ").length > 3) { ask(search); setSearch(""); } }} placeholder="Search submissions, insureds, policies, or ask Alfie…" aria-label="Search submissions" className="h-11 w-full rounded-xl border border-border bg-secondary/50 pl-10 pr-4 text-sm outline-none placeholder:text-muted-foreground focus:border-ring" /></div>
@@ -114,7 +114,7 @@ function UnderwritingPage() {
         <p className="mt-3 text-xs leading-5 text-muted-foreground">{a.note}</p>
       </div>)}
     </section>
-    <div className="sticky bottom-0 z-20 -mx-5 mt-6 border-t border-border bg-background px-5 pb-4 pt-3 lg:-mx-10 lg:px-10">
+    <div className="alfie-dock border-t border-border bg-background px-5 pb-3 pt-2.5 lg:px-10">
       <div className="scrollbar-none mb-2.5 flex gap-2 overflow-x-auto pb-0.5">{examples.map((ex) => <Button key={ex} variant="secondary" size="sm" className="h-auto shrink-0 whitespace-nowrap py-1.5 font-normal" onClick={() => ask(ex)}><Sparkle className="size-3 shrink-0 text-primary" />{ex}</Button>)}</div>
       <AlfieComposer value={prompt} onChange={setPrompt} onSend={ask} placeholder="Ask Alfie about underwriting…" />
       </div>

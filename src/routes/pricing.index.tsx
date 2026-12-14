@@ -28,7 +28,7 @@ function PricingOverview() {
   const lrSeries = monthly.map((m, i) => ({ ...m, lossRatio: lrLine === "All lines" ? m.lossRatio : +(m.lossRatio + (lines.find((l) => l.line === lrLine)!.lossRatio - 62.4) + Math.sin(i) * 1.2).toFixed(1) }));
   const open = (q: string, _files: Attachment[] = []) => navigate({ to: "/pricing/analysis", search: { q: q || "Analyze the attached files." } });
 
-  return <AppShell><div className="mx-auto max-w-6xl px-5 pb-12 pt-8 lg:px-10">
+  return <AppShell><div className="mx-auto max-w-6xl px-5 pb-40 pt-8 lg:px-10">
     <PricingHeader title="Pricing & Actuarial" subtitle="Understand portfolio performance, evaluate pricing adequacy, and model better insurance decisions with Alfie." actions={<><Button variant="outline" onClick={() => navigate({ to: "/pricing/analysis" })}><Plus className="size-4" />New Analysis</Button><Button variant="outline" onClick={() => navigate({ to: "/pricing/scenarios" })}><FlaskConical className="size-4" />Create Scenario</Button><Button onClick={() => navigate({ to: "/pricing/reports" })}><FileBarChart className="size-4" />Generate Report</Button></>} />
 
     
@@ -59,7 +59,7 @@ function PricingOverview() {
     <section className="mt-8 rounded-2xl border border-border bg-panel p-4">
       <div className="mb-3 flex items-center gap-2"><AlfieMark /><h2 className="text-sm font-semibold">Ask Alfie about your pricing and portfolio.</h2></div>
     </section>
-    <div className="sticky bottom-0 z-20 -mx-5 mt-6 border-t border-border bg-background px-5 pb-4 pt-3 lg:-mx-10 lg:px-10">
+    <div className="alfie-dock border-t border-border bg-background px-5 pb-3 pt-2.5 lg:px-10">
       <div className="scrollbar-none mb-2.5 flex gap-2 overflow-x-auto pb-0.5">{prompts.map((p) => <Button key={p} variant="secondary" size="sm" className="h-auto shrink-0 whitespace-nowrap py-1.5 font-normal" onClick={() => open(p)}><Sparkle className="size-3 shrink-0 text-primary" />{p}</Button>)}</div>
       <AlfieComposer value={prompt} onChange={setPrompt} onSend={open} placeholder="Ask Alfie to analyze pricing performance, investigate trends, or model a scenario..." />
       </div>

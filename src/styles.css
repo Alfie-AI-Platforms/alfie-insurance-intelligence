@@ -279,3 +279,16 @@
 .workspace-type h1, .workspace-type h2, .workspace-type h3 {
   font-family: inherit;
 }
+
+/* Fixed Ask Alfie dock: immovable at the bottom of the content
+   area, above the status footer. Left edge follows the nav. */
+.alfie-dock {
+  position: fixed;
+  bottom: 28px;
+  right: 0;
+  left: var(--dock-left, 276px);
+  z-index: 30;
+}
+@media (max-width: 767px) {
+  .alfie-dock { left: 44px; }
+}

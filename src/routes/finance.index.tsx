@@ -88,7 +88,7 @@ function FinanceOverview() {
 
   return (
     <AppShell>
-      <div className="mx-auto max-w-6xl px-5 pb-12 pt-8 lg:px-10">
+      <div className="mx-auto max-w-6xl px-5 pb-40 pt-8 lg:px-10">
         <FinanceHeader
           title="Finance"
           subtitle="Monitor financial performance, manage insurance transactions, and understand your organization's financial position with Alfie."
@@ -350,7 +350,7 @@ function FinanceOverview() {
             <h2 className="text-sm font-semibold">Ask Alfie about your finances.</h2>
           </div>
     </section>
-    <div className="sticky bottom-0 z-20 -mx-5 mt-6 border-t border-border bg-background px-5 pb-4 pt-3 lg:-mx-10 lg:px-10">
+    <div className="alfie-dock border-t border-border bg-background px-5 pb-3 pt-2.5 lg:px-10">
           <div className="scrollbar-none mb-2.5 flex gap-2 overflow-x-auto pb-0.5">
             {prompts.map((p) => (
               <Button
