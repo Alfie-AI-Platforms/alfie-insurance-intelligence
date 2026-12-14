@@ -56,9 +56,7 @@ function PricingOverview() {
         <p className="mt-1 text-[13px] text-muted-foreground">Severity is rising faster than frequency in most lines. Deterioration is cost-driven.</p></section>
     </div>
 
-    <section className="mt-8 rounded-2xl border border-border bg-panel p-4">
-      <div className="mb-3 flex items-center gap-2"><AlfieMark /><h2 className="text-sm font-semibold">Ask Alfie about your pricing and portfolio.</h2></div>
-    </section>
+    
     <div className="alfie-dock border-t border-border bg-background px-5 pb-3 pt-2.5 lg:px-10">
       <div className="scrollbar-none mb-2.5 flex gap-2 overflow-x-auto pb-0.5">{prompts.map((p) => <Button key={p} variant="secondary" size="sm" className="h-auto shrink-0 whitespace-nowrap py-1.5 font-normal" onClick={() => open(p)}><Sparkle className="size-3 shrink-0 text-primary" />{p}</Button>)}</div>
       <AlfieComposer value={prompt} onChange={setPrompt} onSend={open} placeholder="Ask Alfie to analyze pricing performance, investigate trends, or model a scenario..." />

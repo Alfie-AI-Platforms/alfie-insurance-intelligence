@@ -344,12 +344,7 @@ function FinanceOverview() {
             </label>
           </section>
         </div>
-        <section className="mt-8 rounded-2xl border border-border bg-panel p-4">
-          <div className="mb-3 flex items-center gap-2">
-            <AlfieMark className="size-7 rounded-lg" />
-            <h2 className="text-sm font-semibold">Ask Alfie about your finances.</h2>
-          </div>
-    </section>
+        
     <div className="alfie-dock border-t border-border bg-background px-5 pb-3 pt-2.5 lg:px-10">
           <div className="scrollbar-none mb-2.5 flex gap-2 overflow-x-auto pb-0.5">
             {prompts.map((p) => (
