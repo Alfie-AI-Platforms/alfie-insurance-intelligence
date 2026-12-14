@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-Cx0BB4qO-2cf5d276.js";var t=e(),n=()=>(0,t.jsx)(`div`,{className:`p-10`,children:`Claim not found.`});export{n as notFoundComponent};
