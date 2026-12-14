@@ -345,7 +345,7 @@ function FinanceOverview() {
           </section>
         </div>
         
-    <div className="alfie-dock border-t border-border bg-background px-5 pb-3 pt-2.5 lg:px-10">
+    <div className="alfie-dock border-t border-border bg-background pb-3 pt-2.5"><div className="mx-auto w-full max-w-6xl px-5 lg:px-10">
           <div className="scrollbar-none mb-2.5 flex gap-2 overflow-x-auto pb-0.5">
             {prompts.map((p) => (
               <Button
@@ -365,7 +365,7 @@ function FinanceOverview() {
             onSend={open}
             placeholder="Ask Alfie to investigate financial activity, analyze performance, or prepare a report..."
           />
-      </div>
+      </div></div>
       </div>
     </AppShell>
   );

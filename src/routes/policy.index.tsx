@@ -113,9 +113,9 @@ function PolicyPage() {
         <p className="mt-3 text-xs leading-5 text-muted-foreground">{a.note}</p>
       </div>)}
     </section> : null}
-    <div className="alfie-dock border-t border-border bg-background px-5 pb-3 pt-2.5 lg:px-10">
+    <div className="alfie-dock border-t border-border bg-background pb-3 pt-2.5"><div className="mx-auto w-full max-w-7xl px-5 lg:px-10">
       <div className="scrollbar-none mb-2.5 flex gap-2 overflow-x-auto pb-0.5">{examples.map((ex) => <Button key={ex} variant="secondary" size="sm" className="h-auto shrink-0 whitespace-nowrap py-1.5 font-normal" onClick={() => ask(ex)}><Sparkle className="size-3 shrink-0 text-primary" />{ex}</Button>)}</div>
       <AlfieComposer value={prompt} onChange={setPrompt} onSend={ask} placeholder="Ask Alfie about your policies..." />
-      </div>
+      </div></div>
   </div></AppShell>;
 }
