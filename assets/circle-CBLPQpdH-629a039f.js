@@ -1,0 +1,1 @@
+import{mt as e}from"./app-shell-DfpK_qwf-629a039f.js";var t=e(`circle`,[[`circle`,{cx:`12`,cy:`12`,r:`10`,key:`1mglay`}]]);export{t};
